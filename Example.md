@@ -57,13 +57,13 @@ function parseDict(pulley) {
 function parseEntry(pulley) {
   var tag = pulley.expectName('entry'); // consume <entry>
   var name = tag.attributes.name; // <entry name="...">
-  var contents = pulley.expect('text').rawText; // get untrimmed text
+  var contents = pulley.nextText().rawText; // get untrimmed text
   dict[name] = contents; // add entry to the dictionary
   pulley.expectName('entry', 'closetag'); // consume </entry>
 }
 function parseItem(pulley) {
   pulley.expectName('item'); // consume <item>
-  var name = pulley.expect('text').text; // get trimmed text
+  var name = pulley.nextText().text; // get trimmed text
   out += dict[name]; // look up name in the dictionary and append entry
   pulley.expectName('item', 'closetag'); // consume </item>
 }
